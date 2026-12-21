@@ -84,33 +84,3 @@ $("confirmReset").onclick=()=>{delete records[selected];save();closeReset();rend
 
 render();
 </script></body></html>
-
-# Mia的每日十項挑戰
-
-手機優先的互動網站，保留十項任務、每日獎勵、每週紀錄和確認清除功能。
-
-## GitHub Codespaces
-
-1. 解壓縮本專案，將 index.html、README.md 和 .devcontainer 資料夾放到 GitHub repository 根目錄。
-2. 進入 repository，從 Code > Codespaces 建立 Codespace。
-3. 開啟 Codespaces 終端機，執行：
-
-   ```bash
-   python3 -m http.server 8000 --bind 0.0.0.0
-   ```
-
-4. 開啟 Ports 面板中 8000 埠的網頁預覽連結。
-
-## 本機
-
-直接使用 Chrome 開啟 index.html，或在專案目錄執行上述 Python 指令後瀏覽 http://localhost:8000。
-
-## 獎勵規則
-
-- 7 項：10 元
-- 8～9 項：20 元
-- 10 項：50 元
-- 0～6 項：0 元
-
-紀錄儲存於瀏覽器 localStorage；不同網站網址、瀏覽器、裝置的資料不會自動同步。
-Codespaces 是開發預覽環境，停止後預覽網址可能暫時無法使用。
