@@ -1,0 +1,127 @@
+{
+  "name": "Daily Challenge",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "每日十項挑戰",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fffaf3"><title>乃榕的每日十項挑戰</title><meta name="description" content="每天完成十項生活挑戰，累積成就和零用錢。">
+<style>
+:root{--ink:#343253;--muted:#72738c;--purple:#6451b9;--line:#eee7f4;--bg:#f9f7fe;--green:#20846b;--yellow:#ffcf60}*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #947ce8;outline-offset:3px}header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1100px;padding:17px 24px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.02em}.brandicon{background:#ffe7a6;border-radius:15px;width:44px;height:44px;display:grid;place-items:center;font-size:27px;box-shadow:0 3px 0 #f0c969}.nav{display:flex;gap:6px;background:#f1edf9;padding:4px;border-radius:14px}.nav button{border:0;background:transparent;padding:8px 15px;border-radius:10px;color:var(--muted);font-weight:750;white-space:nowrap}.nav button.active{background:#fff;color:var(--purple);box-shadow:0 2px 6px #38285a1a}main{max-width:1100px;padding:26px 24px 50px;margin:auto}.hero{background:linear-gradient(115deg,#e4ddff 0%,#f6eaff 58%,#fff0c8 100%);border-radius:26px;position:relative;padding:27px 30px;overflow:hidden;display:flex;justify-content:space-between;align-items:center;min-height:180px}.hero h1{font-size:clamp(27px,4vw,39px);line-height:1.25;margin:8px 0 10px;letter-spacing:-.035em}.hero p{margin:0;color:#60567a}.day{font-size:14px;font-weight:800;color:#7460ad}.art{font-size:83px;line-height:1;filter:drop-shadow(0 9px 0 #8b72aa20);transform:rotate(-8deg);padding:10px 20px;flex-shrink:0}.spark{position:absolute;font-size:22px;color:#b09bdc}.s1{right:27%;top:21px}.s2{right:17px;bottom:18px}.datebar{display:flex;justify-content:space-between;align-items:center;margin:22px 0 15px;gap:10px}.dategroup{display:flex;align-items:center;gap:8px}.dategroup button,.today{background:#fff;border:1px solid #e7e0f1;color:var(--purple);border-radius:12px;padding:9px 13px;font-weight:800}.dategroup button:disabled{opacity:.35;cursor:default}.dategroup input{border:1px solid #e7e0f1;background:#fff;color:var(--ink);border-radius:12px;padding:9px;min-width:0;font-weight:750}.columns{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 5px 22px #372b6510}.panel h2{font-size:19px;margin:0 0 13px}.tasks{display:grid;gap:9px}.task{width:100%;border:1px solid #ede8f3;border-radius:16px;background:#fff;padding:12px;display:flex;gap:12px;align-items:center;text-align:left;min-height:70px;color:var(--ink);transition:background .18s,border .18s,transform .18s}.task:hover{border-color:#b9a5eb;transform:translateY(-1px)}.task.done{background:#eefaf5;border-color:#b7e3d1}.task .emoji{flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:#f3eefc;display:grid;place-items:center;font-size:24px}.task.done .emoji{background:#d8f2e7}.task .name{font-weight:720;flex:1;line-height:1.45}.task .num{display:block;color:var(--muted);font-size:13px;font-weight:650;margin-bottom:2px}.check{flex:0 0 27px;width:27px;height:27px;border-radius:9px;border:2px solid #cdc5df;display:grid;place-items:center;color:white;font-weight:900}.done .check{background:#299478;border-color:#299478}.side{display:grid;gap:18px}.score{text-align:center}.meter{width:145px;height:145px;border-radius:50%;margin:8px auto 13px;display:grid;place-items:center;background:conic-gradient(#7c67d8 var(--pct,0%),#f0ecf9 0)}.meter>div{width:119px;height:119px;border-radius:50%;display:grid;align-content:center;background:#fff}.count{font-size:40px;line-height:1.05;font-weight:900;color:var(--purple)}.count small{font-size:19px;color:#8b839c}.meterlabel{font-size:14px;color:var(--muted);font-weight:700}.coins{background:#fff5d8;border:1px solid #ffe4a2;border-radius:18px;padding:12px;margin-top:15px;display:flex;align-items:center;justify-content:space-between;text-align:left}.coins .coinvalue{font-size:32px;color:#9b6514;font-weight:900}.coins small{font-size:16px}.stars{display:flex;gap:4px;justify-content:center;font-size:21px;margin:12px 0}.stars span{filter:grayscale(1);opacity:.3}.stars .on{opacity:1;filter:none}.message{font-weight:750;color:var(--purple);min-height:48px;display:grid;align-items:center;margin:3px 0 0}.tier{display:flex;align-items:center;gap:10px;border:1px solid #eee8f1;padding:10px 12px;border-radius:13px;margin:8px 0}.tier.current{border-color:#ffca53;background:#fff6df}.tier .medal{font-size:24px}.tier div{flex:1}.tier strong{font-size:21px;color:#97631d}.tier .sub{font-size:13px;color:var(--muted)}.hint{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.65}.reset{width:100%;border:1px solid #ded6ec;border-radius:12px;background:#fff;color:#74618e;padding:10px;font-weight:750}.weekstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}.stat b{display:block;font-size:29px;color:var(--purple)}.stat span{font-size:14px;color:var(--muted)}.weekgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.weekcell{border:1px solid var(--line);border-radius:15px;padding:11px 5px;text-align:center;background:#fff;color:var(--ink);min-width:0}.weekcell:hover:not(:disabled){border-color:var(--purple)}.weekcell.sel{border:2px solid var(--purple);background:#f5f0ff}.weekcell:disabled{opacity:.5;cursor:default}.weekcell small{color:var(--muted);display:block;font-weight:700}.weekcell b{display:block;font-size:18px}.mini{height:64px;display:flex;align-items:end;justify-content:center;margin:8px 0}.mini i{width:25px;background:#9d87e8;border-radius:6px 6px 3px 3px;min-height:3px}.weekcell .earned{font-size:14px;color:#9b6514;font-weight:850}.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:13px;margin:25px 0 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#393153;color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 8px 20px #211b4d35;z-index:10;pointer-events:none}.historyhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}.historyhead h2{margin:0}.savewarn{padding:10px;background:#fff0d0;border-radius:12px;color:#8a5b00;font-size:14px;margin-top:10px}.pop{animation:pop .32s ease}@keyframes pop{50%{transform:scale(1.07)}}@media(max-width:730px){.columns{grid-template-columns:1fr}.side{grid-row:1;grid-template-columns:1fr 1fr;gap:10px}.side .panel{padding:14px}.meter{width:103px;height:103px}.meter>div{width:84px;height:84px}.count{font-size:28px}.count small{font-size:14px}.stars{font-size:15px;gap:1px}.coins{padding:8px;display:block;text-align:center}.coins .coinvalue{font-size:26px}.tier{padding:7px;gap:4px}.tier .medal{font-size:19px}.tier strong{font-size:18px;white-space:nowrap}.tier .sub{font-size:12px}.message{font-size:14px}.top{padding:13px 14px;gap:8px}.brand{font-size:15px;gap:7px}.brandicon{width:35px;height:35px;font-size:22px}.nav button{padding:7px 10px;font-size:14px}main{padding:16px 12px 35px}.hero{padding:22px 18px;min-height:145px}.art{font-size:55px;padding:0 3px}.hero p{font-size:14px}.panel{padding:15px}.datebar{margin:18px 0 13px}.dategroup{gap:4px}.dategroup button,.today{padding:8px 10px}.weekgrid{gap:4px}.weekcell{padding:8px 2px}.weekcell b{font-size:15px}.weekcell small,.weekcell .earned{font-size:12px}.weekstats{gap:6px}.stat{padding:10px 3px}.stat b{font-size:23px}.stat span{font-size:12px}.historyhead{flex-wrap:wrap}}@media(max-width:380px){.side{grid-template-columns:1fr}.brand{font-size:13px}.art{font-size:44px}.hero h1{font-size:26px}}
+
+.taskhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.taskhead h2{margin:0}.taskhead .reset{width:auto;padding:8px 12px;font-size:14px;white-space:nowrap}.resetConfirm{border:1px solid #f0cfb4;background:#fff7ed;border-radius:14px;padding:12px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.resetConfirm p{margin:0;flex-basis:100%;color:#784931;font-size:15px;font-weight:700}.resetConfirm button{border:1px solid #dfc9bc;background:#fff;color:#624939;font-weight:800;padding:9px 12px;border-radius:10px;min-height:44px;flex:1}.resetConfirm .danger{color:#fff;background:#b94e50;border-color:#b94e50}.mini i{height:var(--progress)}.savewarn{word-break:break-word}
+@media(max-width:730px){
+body{background:#f8f6fc}.top{padding:12px 16px;flex-wrap:wrap;gap:10px}.brand{font-size:16px;flex:1;min-width:0}.brandicon{flex-shrink:0}.nav{gap:4px;padding:3px}.nav button{min-height:40px;padding:7px 10px;font-size:14px}
+main{padding:12px 14px 36px}.hero{min-height:112px;padding:17px 16px;border-radius:20px}.hero h1{font-size:25px;margin:4px 0 4px;letter-spacing:-.025em}.hero p{font-size:14px}.hero .day{font-size:14px}.art{font-size:48px;padding:0 4px}.s1{right:23%;top:10px}.s2{right:8px;bottom:11px}
+.datebar{margin:14px 0 12px;gap:8px}.dategroup{flex:1;gap:6px;min-width:0}.dategroup button,.today{min-height:44px;padding:8px 12px}.dategroup button{flex:0 0 40px;padding:8px 5px}.dategroup input{width:0;flex:1;font-size:16px;padding:9px 5px;min-width:0;min-height:44px;max-width:100%;text-align:center;-webkit-appearance:none;appearance:none}.today{white-space:nowrap;font-size:14px;padding:8px}
+.columns{display:flex;flex-direction:column;gap:14px}.columns>.panel{width:100%}.side{display:contents}.side .panel{width:100%;padding:15px}.score{order:-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px 12px;text-align:left}.score h2{grid-column:1/-1;font-size:17px;margin:0}.meter{width:auto;height:auto;background:none!important;margin:0;justify-self:start;display:block}.meter>div{display:flex;flex-direction:column-reverse;align-items:flex-start;width:auto;height:auto;border-radius:0;gap:2px;background:none}.count{font-size:33px;line-height:1.05}.count small{font-size:18px}.meterlabel{font-size:14px}.coins{margin:0;padding:8px 10px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:12px;gap:0}.coins>div:first-child{font-size:14px}.coins .coinvalue{font-size:28px;line-height:1.1}.stars{grid-column:1/-1;justify-content:space-between;font-size:19px;gap:2px;margin:0;padding:4px 0}.message{grid-column:1/-1;min-height:0;display:block;margin:0;font-size:14px;text-align:center}.score .stars span{flex:1;text-align:center}
+.panel{padding:14px;border-radius:20px}.taskhead{gap:6px;margin-bottom:10px}.taskhead h2{font-size:18px}.taskhead .reset{min-height:44px;font-size:13px;padding:7px 9px}.tasks{gap:8px}.task{padding:11px 10px;min-height:68px;border-radius:14px;gap:10px}.task .emoji{flex:0 0 40px;width:40px;height:40px;font-size:23px}.task .name{font-size:16px;overflow-wrap:anywhere}.task .num{font-size:13px}.check{flex-basis:29px;width:29px;height:29px}.side .panel:not(.score){order:2}.tier{padding:8px 12px;gap:10px}.tier .medal{font-size:24px}.tier .sub{font-size:13px}.tier strong{font-size:20px}.hint{font-size:14px}.footer{font-size:13px;margin-top:18px}
+.weekstats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{padding:12px 4px;min-width:0}.stat b{font-size:21px;overflow-wrap:anywhere}.stat span{font-size:13px}.historyhead .dategroup{flex:0 0 auto}.weekgrid{grid-template-columns:1fr;gap:7px}.weekcell{display:grid;grid-template-columns:43px 48px minmax(30px,1fr) 41px 57px;gap:7px;align-items:center;text-align:center;padding:12px 8px;min-height:54px}.weekcell small,.weekcell .earned{font-size:14px;white-space:nowrap}.weekcell b{font-size:15px;white-space:nowrap}.mini{height:9px;margin:0;display:flex;align-items:center;justify-content:flex-start;border-radius:6px;background:#eee9f8;overflow:hidden}.mini i{width:var(--progress);height:100%;min-width:0;min-height:0;border-radius:6px}.weekcell:disabled{opacity:.45}
+}
+@media(max-width:360px){.top{padding:10px 12px;gap:8px}.brand{font-size:14px}.nav button{padding:7px 8px}.hero h1{font-size:22px}.art{font-size:38px}.weekcell{grid-template-columns:36px 40px minmax(20px,1fr) 37px 50px;gap:4px}.weekcell small,.weekcell .earned{font-size:13px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand"><div class="brandicon">⭐</div><span>乃榕的成長挑戰</span></div><nav class="nav" aria-label="頁面"><button id="dailyTab" class="active">每日挑戰</button><button id="historyTab">我的紀錄</button></nav></div></header>
+<main>
+<section class="hero"><div><div class="day" id="heroDate"></div><h1>每天都是新的挑戰！</h1><p>完成小任務，收集星星和零用錢。</p></div><span class="spark s1">✦</span><div class="art" aria-hidden="true">🌟</div><span class="spark s2">✧</span></section>
+<section id="daily">
+<div class="datebar"><div class="dategroup"><button id="prev" aria-label="前一天">‹</button><input type="date" id="datePick" aria-label="選擇日期"><button id="next" aria-label="後一天">›</button></div><button class="today" id="todayBtn">回到今天</button></div>
+<div class="columns"><section class="panel"><div class="taskhead"><h2>我的十項任務</h2><button id="reset" class="reset" type="button" aria-expanded="false" aria-controls="resetConfirm">清除當日勾選</button></div><div id="resetConfirm" class="resetConfirm hidden" role="group" aria-label="確認清除當日紀錄"><p id="resetPrompt"></p><button id="cancelReset" type="button">取消</button><button id="confirmReset" class="danger" type="button">確認清除</button></div><div class="tasks" id="tasks"></div></section><aside class="side">
+<section class="panel score"><h2>挑戰進度</h2><div id="meter" class="meter"><div><div class="count"><span id="count">0</span><small>/10</small></div><div class="meterlabel">已完成</div></div></div><div class="stars" id="stars" aria-hidden="true"></div><div class="coins"><div>🪙 今日獎勵</div><div class="coinvalue"><span id="money">0</span><small> 元</small></div></div><div class="message" id="message" aria-live="polite"></div></section>
+<section class="panel"><h2>🏆 獎勵規則</h2><div class="tier" data-tier="7"><span class="medal">🥉</span><div><b>7 項</b><div class="sub">努力達標</div></div><strong>10 元</strong></div><div class="tier" data-tier="8"><span class="medal">🥈</span><div><b>8～9 項</b><div class="sub">表現優秀</div></div><strong>20 元</strong></div><div class="tier" data-tier="10"><span class="medal">🥇</span><div><b>10 項</b><div class="sub">全部完成</div></div><strong>50 元</strong></div><p class="hint">以每日最高級距計算，不累加、未達標不扣錢。</p><p class="hint">喝水請分次飲用，依身體狀況彈性調整。</p></section>
+</aside></div></section>
+<section id="history" class="hidden" style="margin-top:22px"><div class="weekstats"><div class="stat"><b id="weekMoney">0 元</b><span>本週獎勵</span></div><div class="stat"><b id="weekCount">0 項</b><span>本週任務完成</span></div><div class="stat"><b id="allMoney">0 元</b><span>累積獎勵</span></div></div><section class="panel"><div class="historyhead"><h2 id="weekTitle">一週紀錄</h2><div class="dategroup"><button id="weekPrev" aria-label="上一週">‹</button><button id="weekNow">本週</button><button id="weekNext" aria-label="下一週">›</button></div></div><div id="weekGrid" class="weekgrid"></div><p class="hint">點選日期可查看或編輯當天的挑戰。累積金額為已完成挑戰的獎勵總額，不代表已實際領取。</p></section></section>
+<p id="savewarn" class="savewarn hidden">目前瀏覽器無法儲存紀錄，重新整理後可能遺失。</p><p class="footer">紀錄自動儲存在目前使用的瀏覽器。每天重新出發，值得為自己的努力鼓掌！</p></main>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+const tasks=[
+["⏰","自主設定鬧鐘、準時起床並自己穿衣服"],
+["🪥","主動使用牙線剔牙、刷牙、清潔牙套，並將身體洗乾淨"],
+["🎒","自己整理書包、學用品及便當袋"],
+["📚","主動閱讀課外書10分鐘"],
+["💬","練習用言語表達自己的感受及想法"],
+["💧","主動喝水，每天以1,000 cc白開水為目標"],
+["⏳","在約定時間內完成自己的事情"],
+["💪","遇到困難願意再嘗試一次"],
+["🧹","主動完成一項家事"],
+["🧸","睡前整理自己的物品"]
+];
+const $=id=>document.getElementById(id), key="little-star-challenge-v1";
+let records={};try{const raw=JSON.parse(localStorage.getItem(key)||"{}");if(raw&&typeof raw==="object"&&!Array.isArray(raw))records=raw}catch(e){$("savewarn").classList.remove("hidden")}
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+const fromKey=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12)};
+const today=()=>dateKey(new Date());
+const shift=(s,n)=>{let d=fromKey(s);d.setDate(d.getDate()+n);return dateKey(d)};
+const monday=s=>shift(s,-((fromKey(s).getDay()+6)%7));
+const reward=n=>n===10?50:n>=8?20:n===7?10:0;
+const read=s=>Array.from({length:10},(_,i)=>records[s]?.[i]===true);
+const count=s=>read(s).filter(Boolean).length;
+let selected=today(),week=monday(selected),mode="daily",timer;
+const currency=n=>n.toLocaleString("zh-TW")+" 元";
+function save(){try{localStorage.setItem(key,JSON.stringify(records))}catch(e){$("savewarn").classList.remove("hidden")}}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.add("hidden"),2400)}
+function choose(s){closeReset();if(!s||s>today()||!/^\d{4}-\d{2}-\d{2}$/.test(s))return;selected=s;week=monday(s);show("daily")}
+function show(m){closeReset();mode=m;$("daily").classList.toggle("hidden",m!=="daily");$("history").classList.toggle("hidden",m!=="history");$("dailyTab").classList.toggle("active",m==="daily");$("historyTab").classList.toggle("active",m==="history");render()}
+function render(){
+$("heroDate").textContent=new Intl.DateTimeFormat("zh-TW",{month:"long",day:"numeric",weekday:"long"}).format(fromKey(mode==="daily"?selected:today()));
+if(mode==="history"){renderHistory();return}
+$("datePick").max=today();$("datePick").value=selected;$("next").disabled=selected>=today();
+let a=read(selected),n=count(selected);$("tasks").innerHTML="";
+tasks.forEach(([emoji,name],i)=>{let b=document.createElement("button");b.type="button";b.className="task"+(a[i]?" done":"");b.setAttribute("aria-pressed",String(a[i]));b.innerHTML='<span class="emoji" aria-hidden="true">'+emoji+'</span><span class="name"><span class="num">任務 '+(i+1)+'</span>'+name+'</span><span class="check" aria-hidden="true">'+(a[i]?"✓":"")+'</span>';b.onclick=()=>{let previous=count(selected),current=read(selected);current[i]=!current[i];if(current.some(Boolean))records[selected]=current;else delete records[selected];save();render();$("tasks").children[i].focus({preventScroll:true});let now=count(selected);if(now>previous&&reward(now)>reward(previous))toast(now===10?"太棒了！十項任務全部完成！":"恭喜！達成 "+reward(now)+" 元獎勵");};$("tasks").appendChild(b)});
+$("count").textContent=n;$("money").textContent=reward(n);$("meter").style.setProperty("--pct",n*10+"%");
+$("stars").innerHTML=Array.from({length:10},(_,i)=>'<span class="'+(i<n?"on":"")+'">⭐</span>').join("");
+$("message").textContent=n===10?"全部完成！你真的好棒！":n>=8?"做得很棒！再努力一下！":n===7?"恭喜！達成今日獎勵！":n===0?"完成第一項，就有第一顆星星！":"每一項努力都值得肯定！";
+document.querySelectorAll(".tier").forEach(t=>t.classList.toggle("current",Number(t.dataset.tier)===(n===10?10:n>=8?8:n===7?7:0)));
+}
+function renderHistory(){
+let days=Array.from({length:7},(_,i)=>shift(week,i)),end=days[6],weekend=fromKey(end),start=fromKey(week);
+$("weekTitle").textContent=(start.getMonth()+1)+"/"+start.getDate()+" – "+(weekend.getMonth()+1)+"/"+weekend.getDate();
+$("weekNext").disabled=week>=monday(today());
+$("weekMoney").textContent=currency(days.reduce((s,d)=>s+reward(count(d)),0));$("weekCount").textContent=days.reduce((s,d)=>s+count(d),0)+" 項";$("allMoney").textContent=currency(Object.keys(records).reduce((s,d)=>s+reward(count(d)),0));
+$("weekGrid").innerHTML="";days.forEach((d,i)=>{let n=count(d),dt=fromKey(d),b=document.createElement("button");b.className="weekcell"+(d===selected?" sel":"");b.disabled=d>today();b.innerHTML='<small>週'+"一二三四五六日"[i]+'</small><b>'+(dt.getMonth()+1)+'/'+dt.getDate()+'</b><div class="mini"><i style="--progress:'+n*10+'%"></i></div><small>'+n+'/10</small><div class="earned">'+reward(n)+' 元</div>';b.onclick=()=>choose(d);$("weekGrid").appendChild(b)})
+}
+$("prev").onclick=()=>choose(shift(selected,-1));$("next").onclick=()=>choose(shift(selected,1));$("todayBtn").onclick=()=>choose(today());$("datePick").onchange=e=>choose(e.target.value);$("dailyTab").onclick=()=>show("daily");$("historyTab").onclick=()=>{week=monday(selected);show("history")};$("weekPrev").onclick=()=>{week=shift(week,-7);renderHistory()};$("weekNow").onclick=()=>{week=monday(today());renderHistory()};$("weekNext").onclick=()=>{if(week<monday(today())){week=shift(week,7);renderHistory()}};function closeReset(){$("resetConfirm").classList.add("hidden");$("reset").setAttribute("aria-expanded","false")}
+$("reset").onclick=()=>{if(count(selected)===0){toast("這一天還沒有勾選紀錄");return}$("resetPrompt").textContent="確定清除 "+selected+" 的所有挑戰紀錄？";$("resetConfirm").classList.remove("hidden");$("reset").setAttribute("aria-expanded","true");};
+$("cancelReset").onclick=()=>{closeReset();$("reset").focus()};
+$("confirmReset").onclick=()=>{delete records[selected];save();closeReset();render();toast("已清除當日紀錄");$("reset").focus()};
+
+render();
+</script></body></html>
+
+# 乃榕的每日十項挑戰
+
+手機優先的互動網站，保留十項任務、每日獎勵、每週紀錄和確認清除功能。
+
+## GitHub Codespaces
+
+1. 解壓縮本專案，將 index.html、README.md 和 .devcontainer 資料夾放到 GitHub repository 根目錄。
+2. 進入 repository，從 Code > Codespaces 建立 Codespace。
+3. 開啟 Codespaces 終端機，執行：
+
+   ```bash
+   python3 -m http.server 8000 --bind 0.0.0.0
+   ```
+
+4. 開啟 Ports 面板中 8000 埠的網頁預覽連結。
+
+## 本機
+
+直接使用 Chrome 開啟 index.html，或在專案目錄執行上述 Python 指令後瀏覽 http://localhost:8000。
+
+## 獎勵規則
+
+- 7 項：10 元
+- 8～9 項：20 元
+- 10 項：50 元
+- 0～6 項：0 元
+
+紀錄儲存於瀏覽器 localStorage；不同網站網址、瀏覽器、裝置的資料不會自動同步。
+Codespaces 是開發預覽環境，停止後預覽網址可能暫時無法使用。
