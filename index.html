@@ -107,6 +107,7 @@ function groupTitle(label,detail,isBonus=false){let h=document.createElement("di
 function taskButton(i,position,isBonus=false){
 let [emoji,name]=tasks[i],b=document.createElement("button");
 if(!old&&i===1)name="主動剔牙、刷牙、清潔牙套，並將身體洗乾淨。";if(!old&&i===9)name=expanded(selected)?"收拾房間":"收拾乾淨自己的物品。";
+if(!old&&i===3&&selected>="2027-01-01")name="主動閱讀課外書30分鐘";
 b.id="task-"+i;b.type="button";b.className="task"+(isBonus?" extra":"")+(a[i]?" done":"");b.setAttribute("aria-pressed",String(a[i]));
 b.innerHTML='<span class="emoji characterTask characterTask-'+i+'" aria-hidden="true"></span><span class="name"><span class="num">'+(isBonus?"額外挑戰 "+position+" · 10 元":"任務 "+position)+'</span>'+name+'</span><span class="check" aria-hidden="true">'+(a[i]?"✓":"")+'</span>';
 b.onclick=()=>{let wasComplete=completeAll(selected),previous=reward(selected),current=read(selected);current[i]=!current[i];if(current.some(Boolean))records[selected]=current;else delete records[selected];save();render();$("task-"+i).focus({preventScroll:true});let gain=reward(selected)-previous;if(!wasComplete&&completeAll(selected))showCelebration();else if(gain>0)toast("太棒了！獎勵增加 "+gain+" 元")};
